@@ -12,6 +12,8 @@ namespace DirectMailTeam\DirectMail\Utility;
 
 use DirectMailTeam\DirectMail\Repository\TempRepository;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
+use TYPO3\CMS\Scheduler\Exception\InvalidTaskException;
+use TYPO3\CMS\Scheduler\ProgressProviderInterface;
 use TYPO3\CMS\Scheduler\Service\TaskService;
 use TYPO3\CMS\Scheduler\Task\AbstractTask;
 use TYPO3\CMS\Scheduler\Task\TaskSerializer;
@@ -24,9 +26,8 @@ class SchedulerUtility
         return (new TaskValidator())->isValid($task);
     }
 
-    public static function getDMTable(): array
+    public static function getDMTable(TaskSerializer $taskSerializer): array
     {
-        $taskSerializer = GeneralUtility::makeInstance(TaskSerializer::class);
         $registeredClasses = GeneralUtility::makeInstance(TaskService::class)->getAvailableTaskTypes();
 
         $tasks = GeneralUtility::makeInstance(TempRepository::class)->getDMTasks();

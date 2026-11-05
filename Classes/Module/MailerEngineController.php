@@ -29,6 +29,7 @@ use TYPO3\CMS\Core\Type\Bitmask\Permission;
 use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
+use TYPO3\CMS\Scheduler\Task\TaskSerializer;
 
 final class MailerEngineController extends MainController
 {
@@ -38,6 +39,7 @@ final class MailerEngineController extends MainController
     public function __construct(
         protected readonly ModuleTemplateFactory $moduleTemplateFactory,
         protected readonly IconFactory $iconFactory,
+        protected readonly TaskSerializer $taskSerializer,
 
         protected readonly string $moduleName = 'directmail_module_mailerengine',
         protected readonly string $lllFile = 'LLL:EXT:direct_mail/Resources/Private/Language/locallang_mod2-6.xlf',
@@ -162,7 +164,7 @@ final class MailerEngineController extends MainController
     {
         $schedulerTable = ['taskGroupsWithTasks' => [], 'errorClasses' => []];
         if (ExtensionManagementUtility::isLoaded('scheduler')) {
-            $schedulerTable = SchedulerUtility::getDMTable();
+            $schedulerTable = SchedulerUtility::getDMTable($this->taskSerializer);
         }
         return $schedulerTable;
     }
