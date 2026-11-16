@@ -165,6 +165,54 @@ class AnalyzeBounceMail extends AbstractTask
     }
 
     /**
+     * Maps the fields of the native task type to the properties, tasks created before TYPO3 14 still have the
+     * parameters of the former additional field provider
+     */
+    private const FIELDS = [
+        'tx_directmail_bounce_server' => 'server',
+        'tx_directmail_bounce_port' => 'port',
+        'tx_directmail_bounce_user' => 'user',
+        'tx_directmail_bounce_password' => 'password',
+        'tx_directmail_bounce_service' => 'service',
+        'tx_directmail_bounce_max_processed' => 'maxProcessed',
+    ];
+
+    /**
+     * Returns the parameters of the task to store in the fields of the native task type
+     *
+     * @return array<string, mixed>
+     */
+    public function getTaskParameters(): array
+    {
+        $parameters = [];
+        foreach (self::FIELDS as $field => $property) {
+            $parameters[$field] = $this->{$property};
+        }
+        return $parameters;
+    }
+
+    /**
+     * Sets the parameters of the task: the fields of the native task type or the former parameters
+     *
+     * @param array<string, mixed> $parameters The parameters
+     */
+    public function setTaskParameters(array $parameters): void
+    {
+        // Default values of the fields: an older task still has its values in the former parameters
+        $defaults = [null, '', 0, '0'];
+        foreach (self::FIELDS as $field => $property) {
+            $value = $parameters[$field] ?? null;
+            $isDefault = in_array($value, $defaults, true) || ($field === 'tx_directmail_bounce_service' && $value === 'imap');
+            if ($isDefault && isset($parameters[$property])) {
+                $value = $parameters[$property];
+            }
+            $this->{$property} = $value;
+        }
+        $this->port = (int)$this->port;
+        $this->maxProcessed = (int)$this->maxProcessed;
+    }
+
+    /**
      * execute the scheduler task.
      *
      * @return bool

@@ -986,6 +986,9 @@
 			<trans-unit id="yes" resname="yes">
 				<source>Yes</source>
 			</trans-unit>
+			<trans-unit id="scheduler.mailFromDraft.draft" resname="scheduler.mailFromDraft.draft">
+				<source>Choose Draft to create DirectMail from</source>
+			</trans-unit>
 			<trans-unit id="scheduler.bounceMail.server" resname="scheduler.bounceMail.server">
 				<source>Server URL/IP</source>
 			</trans-unit>

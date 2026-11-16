@@ -52,6 +52,31 @@ class MailFromDraft extends AbstractTask
     }
 
     /**
+     * Returns the parameters of the task to store: the draft in the field tx_directmail_draft of the native task type
+     *
+     * @return array<string, int>
+     */
+    public function getTaskParameters(): array
+    {
+        return ['tx_directmail_draft' => $this->draftUid];
+    }
+
+    /**
+     * Sets the parameters of the task: the field tx_directmail_draft of the native task type, tasks created before
+     * TYPO3 14 still have the draft in the parameter "draftUid" of the former additional field provider
+     *
+     * @param array<string, mixed> $parameters The parameters
+     */
+    public function setTaskParameters(array $parameters): void
+    {
+        $draftUid = (int)($parameters['tx_directmail_draft'] ?? 0);
+        if ($draftUid === 0) {
+            $draftUid = (int)($parameters['draftUid'] ?? 0);
+        }
+        $this->draftUid = $draftUid;
+    }
+
+    /**
      * Function executed from scheduler.
      * Creates a new newsletter record, and sets the scheduled time to "now"
      *
