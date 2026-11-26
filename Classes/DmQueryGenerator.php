@@ -16,12 +16,14 @@ namespace DirectMailTeam\DirectMail;
  */
 
 use Doctrine\DBAL\Exception as DBALException;
+use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Backend\Template\Components\ComponentFactory;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Core\DataHandling\PageDoktypeRegistry;
 use TYPO3\CMS\Core\Database\ConnectionPool;
+use TYPO3\CMS\Core\Http\ResponseFactory;
 use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\CMS\Core\Imaging\IconFactory;
 use TYPO3\CMS\Core\Messaging\FlashMessageRendererResolver;
@@ -46,7 +48,8 @@ class DmQueryGenerator extends QuerySearchController
         ?TcaSchemaFactory $tcaSchemaFactory = null,
         ?FlashMessageRendererResolver $flashMessageRendererResolver = null,
         ?PageDoktypeRegistry $pageDoktypeRegistry = null,
-        ?ComponentFactory $componentFactory = null
+        ?ComponentFactory $componentFactory = null,
+        ?ResponseFactoryInterface $responseFactory = null
     ) {
         parent::__construct(
             $iconFactory ?? GeneralUtility::makeInstance(IconFactory::class),
@@ -55,7 +58,8 @@ class DmQueryGenerator extends QuerySearchController
             $tcaSchemaFactory ?? GeneralUtility::makeInstance(TcaSchemaFactory::class),
             $flashMessageRendererResolver ?? GeneralUtility::makeInstance(FlashMessageRendererResolver::class),
             $pageDoktypeRegistry ?? GeneralUtility::makeInstance(PageDoktypeRegistry::class),
-            $componentFactory ?? GeneralUtility::makeInstance(ComponentFactory::class)
+            $componentFactory ?? GeneralUtility::makeInstance(ComponentFactory::class),
+            $responseFactory ?? GeneralUtility::makeInstance(ResponseFactory::class)
         );
     }
 
