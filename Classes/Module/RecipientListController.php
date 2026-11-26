@@ -18,7 +18,6 @@ use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Message\UriInterface;
 use TYPO3\CMS\Backend\Routing\Exception\RouteNotFoundException;
-use TYPO3\CMS\Backend\Routing\UriBuilder;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Backend\Template\ModuleTemplate;
 use TYPO3\CMS\Backend\Utility\BackendUtility;
@@ -347,12 +346,7 @@ final class RecipientListController extends MainController
                         }
 
                         if ($table) {
-                            $queryGenerator = GeneralUtility::makeInstance(
-                                DmQueryGenerator::class,
-                                $this->iconFactory,
-                                GeneralUtility::makeInstance(UriBuilder::class),
-                                $this->moduleTemplateFactory
-                            );
+                            $queryGenerator = GeneralUtility::makeInstance(DmQueryGenerator::class);
                             $idLists[$table] = GeneralUtility::makeInstance(TempRepository::class)->getSpecialQueryIdList(
                                 $queryGenerator,
                                 $table,
@@ -706,12 +700,7 @@ final class RecipientListController extends MainController
      */
     protected function specialQuery(): array
     {
-        $queryGenerator = GeneralUtility::makeInstance(
-            DmQueryGenerator::class,
-            $this->iconFactory,
-            GeneralUtility::makeInstance(UriBuilder::class),
-            $this->moduleTemplateFactory
-        );
+        $queryGenerator = GeneralUtility::makeInstance(DmQueryGenerator::class);
         //$queryGenerator->setFormName('dmailform');
         $queryGenerator->setFormName('queryform');
         $queryGenerator->setModSettings($this->MOD_SETTINGS);

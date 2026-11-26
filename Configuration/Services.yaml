@@ -7,6 +7,13 @@ services:
   DirectMailTeam\DirectMail\:
     resource: '../Classes/*'
 
+  # Built with GeneralUtility::makeInstance() so the container resolves the
+  # constructor arguments of the extended core controller. Not shared, as each
+  # instance keeps its own query settings.
+  DirectMailTeam\DirectMail\DmQueryGenerator:
+    public: true
+    shared: false
+
   DirectMailTeam\DirectMail\Module\ConfigurationController:
     tags: ['backend.controller']
   DirectMailTeam\DirectMail\Module\DmailController:

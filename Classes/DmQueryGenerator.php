@@ -16,18 +16,9 @@ namespace DirectMailTeam\DirectMail;
  */
 
 use Doctrine\DBAL\Exception as DBALException;
-use Psr\Http\Message\ResponseFactoryInterface;
 use Psr\Http\Message\ServerRequestInterface;
-use TYPO3\CMS\Backend\Routing\UriBuilder;
-use TYPO3\CMS\Backend\Template\Components\ComponentFactory;
-use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
-use TYPO3\CMS\Core\DataHandling\PageDoktypeRegistry;
 use TYPO3\CMS\Core\Database\ConnectionPool;
-use TYPO3\CMS\Core\Http\ResponseFactory;
 use TYPO3\CMS\Core\Http\ServerRequest;
-use TYPO3\CMS\Core\Imaging\IconFactory;
-use TYPO3\CMS\Core\Messaging\FlashMessageRendererResolver;
-use TYPO3\CMS\Core\Schema\TcaSchemaFactory;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Lowlevel\Controller\QuerySearchController;
 
@@ -40,28 +31,6 @@ use TYPO3\CMS\Lowlevel\Controller\QuerySearchController;
 class DmQueryGenerator extends QuerySearchController
 {
     protected array $allowedTables = ['tt_address', 'fe_users'];
-
-    public function __construct(
-        ?IconFactory $iconFactory = null,
-        ?UriBuilder $uriBuilder = null,
-        ?ModuleTemplateFactory $moduleTemplateFactory = null,
-        ?TcaSchemaFactory $tcaSchemaFactory = null,
-        ?FlashMessageRendererResolver $flashMessageRendererResolver = null,
-        ?PageDoktypeRegistry $pageDoktypeRegistry = null,
-        ?ComponentFactory $componentFactory = null,
-        ?ResponseFactoryInterface $responseFactory = null
-    ) {
-        parent::__construct(
-            $iconFactory ?? GeneralUtility::makeInstance(IconFactory::class),
-            $uriBuilder ?? GeneralUtility::makeInstance(UriBuilder::class),
-            $moduleTemplateFactory ?? GeneralUtility::makeInstance(ModuleTemplateFactory::class),
-            $tcaSchemaFactory ?? GeneralUtility::makeInstance(TcaSchemaFactory::class),
-            $flashMessageRendererResolver ?? GeneralUtility::makeInstance(FlashMessageRendererResolver::class),
-            $pageDoktypeRegistry ?? GeneralUtility::makeInstance(PageDoktypeRegistry::class),
-            $componentFactory ?? GeneralUtility::makeInstance(ComponentFactory::class),
-            $responseFactory ?? GeneralUtility::makeInstance(ResponseFactory::class)
-        );
-    }
 
     public function mkTableSelect(string $name, string $cur): string
     {
