@@ -20,7 +20,8 @@ ExtensionManagementUtility::addTCAcolumns(
                 'type' => 'select',
                 'renderType' => 'selectSingle',
                 'foreign_table' => 'sys_dmail',
-                'foreign_table_where' => 'AND {#sys_dmail}.{#type} IN (2, 3) ORDER BY {#sys_dmail}.{#subject}',
+                // ORDER BY without {#...}: FormEngine only splits off an ORDER BY with unquoted identifiers
+                'foreign_table_where' => 'AND {#sys_dmail}.{#type} IN (2, 3) ORDER BY sys_dmail.subject',
                 'minitems' => 1,
                 'maxitems' => 1,
             ],
